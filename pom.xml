@@ -24,7 +24,7 @@
         <spring-cloud-alibaba.version>2023.0.1.3</spring-cloud-alibaba.version>
 
         <pgvector.version>0.1.6</pgvector.version>
-        <onnxruntime.version>1.17.1</onnxruntime.version>
+        <onnxruntime.version>1.32.0</onnxruntime.version>
         <lombok.version>1.18.30</lombok.version>
         <postgresql.version>42.7.3</postgresql.version>
         <!-- MP01：保持 Boot 3.2.5，集中钉住持久层组件，禁止子模块混用不同 Starter。 -->
