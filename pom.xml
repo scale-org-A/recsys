@@ -18,8 +18,8 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <spring-boot.version>3.2.5</spring-boot.version>
-        <spring-cloud.version>2023.0.1</spring-cloud.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
+        <spring-cloud.version>2026.0.1</spring-cloud.version>
         <!-- P4 配置中心:Spring Cloud Alibaba(Nacos config)。2023.0.1.x 对齐 Spring Cloud 2023.0.1 + Spring Boot 3.2.x -->
         <spring-cloud-alibaba.version>2023.0.1.3</spring-cloud-alibaba.version>
 
@@ -35,7 +35,7 @@
         <flink.kafka.version>3.3.0-1.20</flink.kafka.version>
         <jedis.version>5.1.5</jedis.version>
         <!-- C20与现有Micrometer Tracing 1.2.5/Core 1.12.5传递依赖一致；Boot BOM未直接管理此artifact。 -->
-        <micrometer-context.version>1.1.1</micrometer-context.version>
+        <micrometer-context.version>1.2.1</micrometer-context.version>
         <!-- Testcontainers 1.19.7 内置 docker-java 默认 API 1.32；Docker Engine 29 最低接受 1.40。 -->
         <docker.api.version>1.40</docker.api.version>
         <!-- 结构化日志 JSON 编码器(P2,非 Spring Boot BOM 管理的第三方,集中钉版本) -->
