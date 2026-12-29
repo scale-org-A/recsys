@@ -29,7 +29,7 @@
         <postgresql.version>42.7.3</postgresql.version>
         <!-- MP01：保持 Boot 3.2.5，集中钉住持久层组件，禁止子模块混用不同 Starter。 -->
         <mybatis-plus.version>3.5.17</mybatis-plus.version>
-        <mybatis-spring.version>3.0.5</mybatis-spring.version>
+        <mybatis-spring.version>4.1.0</mybatis-spring.version>
         <!-- 实时特征流作业(recsys-streaming):Flink 1.20 支持 Java 21 -->
         <flink.version>1.20.0</flink.version>
         <flink.kafka.version>3.3.0-1.20</flink.kafka.version>
