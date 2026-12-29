@@ -1,0 +1,113 @@
+import { lazyPage } from './utils/lazyPage';
+import { Suspense, useEffect, type ReactNode } from 'react';
+import { Spin } from 'antd';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { routeReady } from './api/experience';
+import { useAuth } from './hooks/useAuth';
+import { ChartSkeleton } from './components/Skeletons';
+import ErrorBoundary from './components/ErrorBoundary';
+import EmptyState from './components/EmptyState';
+import { hasAnyRole } from './api/access';
+import type { Role } from './api/auth';
+
+const ProjectOverview = lazyPage(() => import('./pages/project/ProjectOverview'));
+const User360 = lazyPage(() => import('./pages/project/User360'));
+const Observability = lazyPage(() => import('./pages/project/Observability'));
+const Diagnosis = lazyPage(() => import('./pages/project/Diagnosis'));
+const AlertsPanel = lazyPage(() => import('./pages/project/Alerts'));
+const OpsConsole = lazyPage(() => import('./pages/project/OpsConsole'));
+const RecommendConsole = lazyPage(() => import('./pages/online/RecommendConsole'));
+const SearchConsole = lazyPage(() => import('./pages/online/SearchConsole'));
+const SearchAdsConsole = lazyPage(() => import('./pages/online/SearchAdsConsole'));
+const FeedConsole = lazyPage(() => import('./pages/online/FeedConsole'));
+const QueryParseConsole = lazyPage(() => import('./pages/online/QueryParseConsole'));
+const RecallLab = lazyPage(() => import('./pages/online/RecallLab'));
+const StrategyLab = lazyPage(() => import('./pages/online/StrategyLab'));
+const ExperimentConsole = lazyPage(() => import('./pages/online/ExperimentConsole'));
+const BucketBoard = lazyPage(() => import('./pages/experiment/BucketBoard'));
+const ColdStartInterests = lazyPage(() => import('./pages/online/ColdStartInterests'));
+const AdvertiserList = lazyPage(() => import('./pages/adv/AdvertiserList'));
+const AdvertiserDetail = lazyPage(() => import('./pages/adv/AdvertiserDetail'));
+const AdList = lazyPage(() => import('./pages/adv/AdList'));
+const AdDetail = lazyPage(() => import('./pages/adv/AdDetail'));
+const AdvertiserReport = lazyPage(() => import('./pages/adv/AdvertiserReport'));
+const ReportsIndex = lazyPage(() => import('./pages/reports/ReportsIndex'));
+const ReportViewer = lazyPage(() => import('./pages/reports/ReportViewer'));
+
+export function RequireAuth({ children }: { children: ReactNode }) {
+  const { user, ready, switching } = useAuth();
+  const location = useLocation();
+  if (!ready || switching) {
+    return (
+      <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Spin size="large" />
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/login" state={{ from: location }} replace />;
+  return <>{children}</>;
+}
+
+function RequireRole({ roles, children }: { roles: Role[]; children: ReactNode }) {
+  const { user } = useAuth();
+  if (!hasAnyRole(user?.roles, roles)) {
+    return (
+      <EmptyState
+        title="没有访问权限"
+        description="当前身份看不到该页。可切换演示账号,或联系管理员开通对应角色。"
+      />
+    );
+  }
+  return <>{children}</>;
+}
+
+// 与懒加载页面放在同一 Suspense 边界，回退骨架不算路由就绪。
+function RouteReady() {
+  const {pathname}=useLocation();
+  useEffect(()=>routeReady(pathname),[pathname]);
+  return null;
+}
+
+export default function AppRoutes() {
+  const location = useLocation();
+  return (
+    <ErrorBoundary resetKey={location.pathname}>
+      {/* 按路径切换加载边界。路由切换时旧页不能继续接收输入，同页筛选仍保留焦点。 */}
+      <Suspense key={location.pathname} fallback={<div role="status" aria-label="正在加载页面" style={{ margin: 20 }}><ChartSkeleton height={360} /></div>}>
+        <Routes>
+        <Route path="/" element={<Navigate to="/overview" replace />} />
+
+        <Route path="/overview" element={<ProjectOverview />} />
+        <Route path="/user360" element={<User360 />} />
+        <Route path="/observability" element={<RequireRole roles={['ADMIN']}><Observability /></RequireRole>} />
+        <Route path="/diagnosis" element={<RequireRole roles={['ADMIN']}><Diagnosis /></RequireRole>} />
+        <Route path="/alerts" element={<RequireRole roles={['ADMIN']}><AlertsPanel /></RequireRole>} />
+        <Route path="/ops" element={<RequireRole roles={['ADMIN']}><OpsConsole /></RequireRole>} />
+
+        <Route path="/recommend" element={<RecommendConsole />} />
+        <Route path="/search" element={<SearchConsole />} />
+        <Route path="/search-ads" element={<SearchAdsConsole />} />
+        <Route path="/feed" element={<FeedConsole />} />
+        <Route path="/query" element={<QueryParseConsole />} />
+        <Route path="/recall-lab" element={<RecallLab />} />
+        <Route path="/strategy-lab" element={<StrategyLab />} />
+        <Route path="/experiment" element={<RequireRole roles={['ADMIN']}><ExperimentConsole /></RequireRole>} />
+        <Route path="/bucket-board" element={<RequireRole roles={['ADMIN']}><BucketBoard /></RequireRole>} />
+        <Route path="/user-interests" element={<RequireRole roles={['ADMIN']}><ColdStartInterests /></RequireRole>} />
+
+        <Route path="/advertiser" element={<RequireRole roles={['ADMIN', 'ADVERTISER']}><AdvertiserList /></RequireRole>} />
+        <Route path="/advertiser/ad/:adId" element={<RequireRole roles={['ADMIN', 'ADVERTISER']}><AdDetail /></RequireRole>} />
+        <Route path="/advertiser/:id" element={<RequireRole roles={['ADMIN', 'ADVERTISER']}><AdvertiserDetail /></RequireRole>} />
+        <Route path="/advertiser/:id/report" element={<RequireRole roles={['ADMIN', 'ADVERTISER']}><AdvertiserReport /></RequireRole>} />
+        <Route path="/advertiser/:advId/ads" element={<RequireRole roles={['ADMIN', 'ADVERTISER']}><AdList /></RequireRole>} />
+
+        <Route path="/reports" element={<RequireRole roles={['ADMIN', 'ADVERTISER']}><ReportsIndex /></RequireRole>} />
+        <Route path="/reports/:category" element={<RequireRole roles={['ADMIN', 'ADVERTISER']}><ReportViewer /></RequireRole>} />
+
+        <Route path="*" element={<Navigate to="/overview" replace />} />
+      </Routes>
+      <RouteReady />
+      </Suspense>
+    </ErrorBoundary>
+  );
+}

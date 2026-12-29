@@ -1,0 +1,19 @@
+# Grafana 启动时自动注册 Prometheus 数据源(无需手点 UI)。
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://recsys-prometheus:9090
+    isDefault: true
+    editable: true
+
+  # P2 分布式追踪数据源:按 traceId 查看跨进程调用链(网关→rec-engine→gRPC 下游)
+  - name: Tempo
+    uid: tempo
+    type: tempo
+    access: proxy
+    url: http://recsys-tempo:3200
+    editable: true

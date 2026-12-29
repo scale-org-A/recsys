@@ -1,0 +1,192 @@
+server:
+  port: 8085
+
+# gRPC 服务端(net.devh):rec-engine 作为 client 连此端口。plaintext(本地/内网;生产加 TLS)。
+grpc:
+  server:
+    port: 9095
+
+spring:
+  application:
+    name: recsys-ad-serving
+  # P4 配置中心:从 Nacos 拉热更配置(dataId=recsys-ad-serving.yml);optional: → 不可达退本地 yml,无 Nacos 也能起。
+  config:
+    import: "optional:nacos:recsys-ad-serving.yml"
+  # P0 微服务化:Nacos 服务发现。默认开(NACOS_DISCOVERY=true)→ 注册;无 Nacos 的纯本地跑显式设 false 退回。
+  # metadata.gRPC_port 供 net.devh discovery:///recsys-ad-serving
+  # 解析 gRPC 端口(否则默认解析到 HTTP 端口);第一刀 gRPC east-west 默认用容器 DNS static://,此项为可选增强。
+  cloud:
+    nacos:
+      config:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        file-extension: yaml
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        refresh-enabled: true
+      discovery:
+        enabled: ${NACOS_DISCOVERY:true}
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        namespace: ${NACOS_NAMESPACE:}
+        metadata:
+          gRPC_port: ${GRPC_SERVER_PORT:9095}
+  # 与 rec-engine 读侧一致的主数据源(AdShardingConfig 装配主=普通 PG,承载 ad_event / ad_embedding pgvector ANN;
+  # 次=ShardingSphere 读分片广告目录 advertiser/ad/bidword/ad_creative)。
+  datasource:
+    url: jdbc:postgresql://${PG_HOST:localhost}:${PG_PORT:5432}/${PG_DB:recsys}
+    username: ${PG_USER:recsys}
+    password: ${PG_PASSWORD:recsys}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-init-sql: SET hnsw.ef_search = 200
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN:5}
+      connection-timeout: ${DB_POOL_CONN_TIMEOUT_MS:3000}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  # P1b:消费 ad-catalog-events 建可服务副本。监听器默认不启动(recsys.ad.catalog.consume=false)→ 无 Kafka 也能起。
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    consumer:
+      group-id: recsys-ad-serving-catalog
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+# 广告管线所需配置(与 rec-engine 同源:rank 复用排序模型出 pCTR/pCVR;ad.* 是竞价/校准/pacing/EE/DCO 等)。
+# 未来接 Nacos config(spring.config.import=optional:nacos:recsys-ad-serving.yml)即可热更,与 rec-engine 一致。
+recsys:
+  # P0 安全:放行只读观测端点(供 Prometheus 抓 /actuator/prometheus);其余端点仍需内部 token。
+  #   缺此块时默认只放行 /actuator/health → prometheus 被 401、抓不到指标。
+  security:
+    enabled: ${RECSYS_SECURITY_ENABLED:true}
+    internal-secret: ${RECSYS_INTERNAL_SECRET:recsys-dev-internal-secret-change-me}
+    permit-paths:
+      - /actuator/health/**
+      - /actuator/info
+      - /actuator/prometheus
+  embedding:
+    dimension: 768
+  rank:
+    strategy: ${RANK_STRATEGY:v1}
+    onnx-model-path: classpath:model/model.onnx
+    deepfm-model-path: classpath:model/model_deepfm.onnx
+    rank-schema-path: classpath:model/rank_schema.json
+    category-vocab-path: classpath:model/category_vocab.json
+    dcn-model-path: classpath:model/model_dcn.onnx
+    dcn-schema-path: classpath:model/dcn_schema.json
+    dcn-category-vocab-path: classpath:model/dcn_category_vocab.json
+    mmoe-model-path: classpath:model/model_mmoe.onnx
+    mmoe-schema-path: classpath:model/mmoe_schema.json
+    mmoe-category-vocab-path: classpath:model/mmoe_category_vocab.json
+    din-model-path: classpath:model/model_din.onnx
+    din-schema-path: classpath:model/din_schema.json
+    din-category-vocab-path: classpath:model/din_category_vocab.json
+    ple-model-path: classpath:model/model_ple.onnx
+    ple-schema-path: classpath:model/ple_schema.json
+    ple-category-vocab-path: classpath:model/ple_category_vocab.json
+    dien-model-path: classpath:model/model_dien.onnx
+    dien-schema-path: classpath:model/dien_schema.json
+    dien-category-vocab-path: classpath:model/dien_category_vocab.json
+    sim-model-path: classpath:model/model_sim.onnx
+    sim-schema-path: classpath:model/sim_schema.json
+    sim-category-vocab-path: classpath:model/sim_category_vocab.json
+    sim-long-history: 500
+    multi-task:
+      cvr-bias: 0.1
+      cvr-weight: 1.0
+    pre-rank:
+      enabled: true
+      limit: 50
+      recall-weight: 1.0
+      pop-weight: 0.3
+      affinity-weight: 0.5
+  # 搜索广告:与 rec-engine 的 recsys.ad.* 完全一致(AdProperties 绑定)。
+  ad:
+    # P1b 广告目录来源:sharded(默认,直读广告主分片目录库,回滚落点)| replica(读事件构建的自有 ad_servable,DB-per-service)。
+    catalog:
+      source: ${AD_CATALOG_SOURCE:sharded}
+      consume: ${AD_CATALOG_CONSUME:false}   # 是否启动 ad-catalog-events 监听器(replica 模式需先开它灌副本)
+      projection:
+        enabled: ${AD_CATALOG_PROJECTION_ENABLED:false}
+        consume-enabled: ${AD_CATALOG_PROJECTION_CONSUME:false}
+        redis-enabled: ${AD_CATALOG_PROJECTION_REDIS:false}
+        recovery-enabled: ${AD_CATALOG_PROJECTION_RECOVERY:false}
+        topic: ${AD_CATALOG_PROJECTION_TOPIC:ad-catalog-v1}
+        group: ${AD_CATALOG_PROJECTION_GROUP:recsys-ad-catalog-v1}
+    slots: 3
+    calib-model: ${AD_CALIB_MODEL:deepfm}
+    recall:
+      kw: 200
+      semantic: 100
+      u2a: 80
+      hot: 50
+      relevance-threshold: 0.05
+      kw-weight: 0.6
+      sem-weight: 0.4
+    auction:
+      reserve-price: 0.1
+      price-increment: 0.01
+      listwise:
+        enabled: ${AD_LISTWISE_ENABLED:false}
+        externality-weight: 0.5
+        min-retention: 0.3
+    ocpc:
+      enabled: ${AD_OCPC_ENABLED:true}
+      default-pcvr: 0.1
+      max-bid: 0.0
+    cvr:
+      enabled: ${AD_CVR_DFM_ENABLED:false}
+      model-path: classpath:model/model_dfm_cvr.onnx
+      schema-path: classpath:model/dfm_cvr_schema.json
+      vocab-path: classpath:model/dfm_cvr_category_vocab.json
+    uplift:
+      collection-enabled: ${AD_UPLIFT_COLLECTION_ENABLED:false}
+      scoring-enabled: ${AD_UPLIFT_SCORING_ENABLED:false}
+      control-rate: ${AD_UPLIFT_CONTROL_RATE:0.05}
+      salt: ${AD_UPLIFT_SALT:a7-uplift-v1}
+      outcome-horizon-days: ${AD_UPLIFT_HORIZON_DAYS:7}
+      model-path: classpath:model/model_uplift.onnx
+      schema-path: classpath:model/uplift_schema.json
+    ad-load:
+      enabled: ${AD_LOAD_ENABLED:true}
+      slots: [2, 6, 10]
+      max-ads: 3
+    freq:
+      enabled: ${AD_FREQ_ENABLED:true}
+      per-ad: 3
+      per-advertiser: 8
+    exploration:
+      enabled: ${AD_EXPLORE_ENABLED:true}
+      coef: 0.5
+      max-boost: 3.0
+    anti-fraud:
+      enabled: ${AD_ANTIFRAUD_ENABLED:true}
+      max-clicks-per-minute: 20
+    pacing:
+      enabled: ${AD_PACING_ENABLED:true}
+    quality:
+      enabled: ${AD_QUALITY_ENABLED:true}
+    dco:
+      enabled: ${AD_DCO_ENABLED:false}
+      ucb-coef: 0.5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized   # P0:避免向匿名泄漏内部状态
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE:0.0}
+  # P2:OTLP 导出 span 到 Tempo；无观测栈时默认采样 0，OTLP_ENDPOINT 可覆盖。
+  otlp:
+    tracing:
+      endpoint: ${OTLP_ENDPOINT:http://localhost:4318/v1/traces}

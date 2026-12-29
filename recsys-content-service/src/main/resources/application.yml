@@ -1,0 +1,68 @@
+server:
+  port: 8086
+
+# gRPC 服务端(net.devh):rec-engine 作为 client 连此端口。
+grpc:
+  server:
+    port: 9096
+
+spring:
+  application:
+    name: recsys-content-service
+  # P4 配置中心:从 Nacos 拉热更配置(dataId=recsys-content-service.yml);optional: → 不可达退本地 yml,无 Nacos 也能起。
+  config:
+    import: "optional:nacos:recsys-content-service.yml"
+  # P2 微服务化:Nacos 服务发现。默认开(NACOS_DISCOVERY=true)→ 注册;无 Nacos 的纯本地跑显式设 NACOS_DISCOVERY=false 退回。
+  # metadata.gRPC_port 供 net.devh discovery:///recsys-content-service 解析 gRPC 端口(可选;默认走容器 DNS static://)。
+  cloud:
+    nacos:
+      config:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        file-extension: yaml
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        refresh-enabled: true
+      discovery:
+        enabled: ${NACOS_DISCOVERY:true}
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        namespace: ${NACOS_NAMESPACE:}
+        metadata:
+          gRPC_port: ${GRPC_SERVER_PORT:9096}
+  # item 表:普通 Postgres 主数据源(非分片)。
+  # #3 content 拆库:CONTENT_PG_DB 未设 → 退回 PG_DB → recsys(默认不变);
+  #   设 CONTENT_PG_DB=recsys_content ⇒ content 服务写自有库(DB-per-service),rec-serving 读本地副本 item_local。
+  datasource:
+    url: jdbc:postgresql://${PG_HOST:localhost}:${PG_PORT:5432}/${CONTENT_PG_DB:${PG_DB:recsys}}
+    username: ${PG_USER:recsys}
+    password: ${PG_PASSWORD:recsys}
+    driver-class-name: org.postgresql.Driver
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized   # P0:避免向匿名泄漏内部状态
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE:0.0}
+  # P2:OTLP 导出 span 到 Tempo；无观测栈时默认采样 0，OTLP_ENDPOINT 可覆盖。
+  otlp:
+    tracing:
+      endpoint: ${OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+
+recsys:
+  # P0 安全:内部 gRPC 服务放行只读观测端点(与 advertiser 同),供 Prometheus 抓 /actuator/prometheus;
+  #   其余端点仍需内部 token。缺此块时默认只放行 /actuator/health → prometheus 被 401、抓不到指标。
+  security:
+    enabled: ${RECSYS_SECURITY_ENABLED:true}
+    internal-secret: ${RECSYS_INTERNAL_SECRET:recsys-dev-internal-secret-change-me}
+    permit-paths:
+      - /actuator/health/**
+      - /actuator/info
+      - /actuator/prometheus

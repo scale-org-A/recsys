@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: recsys-offline
+  main:
+    web-application-type: none
+  datasource:
+    url: jdbc:postgresql://${PG_HOST:localhost}:${PG_PORT:5432}/${PG_DB:recsys}
+    username: ${PG_USER:recsys}
+    password: ${PG_PASSWORD:recsys}
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+recsys:
+  offline:
+    movielens-path: ${MOVIELENS_PATH:./data/ml-latest-small}
+  # #3 content 拆库:ContentService 路作业(BackfillEmbedding/BanditStats/GenAdCvrSamples)的 item 读源。
+  #   db(默认,读共享 item)| replica(读本地副本 item_local)。直写 SQL 的作业另用 --item-table 切换。
+  content:
+    item-source: ${CONTENT_ITEM_SOURCE:db}
+  embedding:
+    dimension: 768
+    provider: ${EMBEDDING_PROVIDER:gemini}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: gemini-embedding-001
+      # gemini-embedding-001 默认 3072 维;指定 768 输出后需客户端 L2 归一化再算余弦
+      output-dimensionality: 768
+    # 本地 BGE 兜底(provider=local):模型由 recsys-embedding/train/export_bge_onnx.py 导出
+    local:
+      model-path: ${BGE_MODEL_PATH:${user.home}/.recsys/models/bge-base-en-v1.5/model.onnx}
+      vocab-path: ${BGE_VOCAB_PATH:${user.home}/.recsys/models/bge-base-en-v1.5/vocab.txt}
+      max-seq-len: 256
+      pooling: cls

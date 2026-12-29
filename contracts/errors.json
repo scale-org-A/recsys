@@ -1,0 +1,2028 @@
+{
+  "version": 1,
+  "description": "公开错误码与安全文案的唯一编辑入口；httpStatus为0表示无HTTP状态。既有code保留兼容别名。",
+  "errors": [
+    {
+      "name": "BAD_REQUEST",
+      "code": "BAD_REQUEST",
+      "httpStatus": 400,
+      "message": "请求参数不合法，请检查后重试",
+      "httpDefault": true
+    },
+    {
+      "name": "VALIDATION_FAILED",
+      "code": "VALIDATION_FAILED",
+      "httpStatus": 400,
+      "message": "请求参数校验失败",
+      "httpDefault": false
+    },
+    {
+      "name": "UNAUTHORIZED",
+      "code": "UNAUTHORIZED",
+      "httpStatus": 401,
+      "message": "请先登录后再操作",
+      "httpDefault": true
+    },
+    {
+      "name": "UNAUTHENTICATED",
+      "code": "UNAUTHENTICATED",
+      "httpStatus": 401,
+      "message": "需要有效身份",
+      "httpDefault": false
+    },
+    {
+      "name": "FORBIDDEN",
+      "code": "FORBIDDEN",
+      "httpStatus": 403,
+      "message": "无权访问该资源",
+      "httpDefault": true
+    },
+    {
+      "name": "NOT_FOUND",
+      "code": "NOT_FOUND",
+      "httpStatus": 404,
+      "message": "请求的资源不存在",
+      "httpDefault": true
+    },
+    {
+      "name": "METHOD_NOT_ALLOWED",
+      "code": "METHOD_NOT_ALLOWED",
+      "httpStatus": 405,
+      "message": "请求方法不支持",
+      "httpDefault": true
+    },
+    {
+      "name": "CONFLICT",
+      "code": "CONFLICT",
+      "httpStatus": 409,
+      "message": "请求与当前状态冲突，请刷新后重试",
+      "httpDefault": true
+    },
+    {
+      "name": "UNSUPPORTED_MEDIA_TYPE",
+      "code": "UNSUPPORTED_MEDIA_TYPE",
+      "httpStatus": 415,
+      "message": "请求内容格式不支持",
+      "httpDefault": true
+    },
+    {
+      "name": "UNPROCESSABLE_ENTITY",
+      "code": "UNPROCESSABLE_ENTITY",
+      "httpStatus": 422,
+      "message": "请求内容无法处理，请检查业务条件",
+      "httpDefault": true
+    },
+    {
+      "name": "TOO_MANY_REQUESTS",
+      "code": "TOO_MANY_REQUESTS",
+      "httpStatus": 429,
+      "message": "请求过于频繁，请稍后重试",
+      "httpDefault": true
+    },
+    {
+      "name": "INTERNAL_SERVER_ERROR",
+      "code": "INTERNAL_SERVER_ERROR",
+      "httpStatus": 500,
+      "message": "服务器内部错误",
+      "httpDefault": true
+    },
+    {
+      "name": "INTERNAL_ERROR",
+      "code": "INTERNAL_ERROR",
+      "httpStatus": 500,
+      "message": "服务器内部错误",
+      "httpDefault": false
+    },
+    {
+      "name": "BAD_GATEWAY",
+      "code": "BAD_GATEWAY",
+      "httpStatus": 502,
+      "message": "上游服务暂时不可用，请稍后重试",
+      "httpDefault": true
+    },
+    {
+      "name": "SERVICE_UNAVAILABLE",
+      "code": "SERVICE_UNAVAILABLE",
+      "httpStatus": 503,
+      "message": "服务暂时不可用，请稍后重试",
+      "httpDefault": true
+    },
+    {
+      "name": "GATEWAY_TIMEOUT",
+      "code": "GATEWAY_TIMEOUT",
+      "httpStatus": 504,
+      "message": "请求处理超时，请查询原操作结果",
+      "httpDefault": true
+    },
+    {
+      "name": "NETWORK_ERROR",
+      "code": "NETWORK_ERROR",
+      "httpStatus": 0,
+      "message": "网络连接失败，请检查网络并确认操作结果",
+      "httpDefault": false
+    },
+    {
+      "name": "REQUEST_TIMEOUT",
+      "code": "REQUEST_TIMEOUT",
+      "httpStatus": 408,
+      "message": "请求超时，请查询操作结果后再决定是否重试",
+      "httpDefault": true
+    },
+    {
+      "name": "REQUEST_CANCELLED",
+      "code": "REQUEST_CANCELLED",
+      "httpStatus": 0,
+      "message": "请求已取消",
+      "httpDefault": false
+    },
+    {
+      "name": "UNKNOWN_ERROR",
+      "code": "UNKNOWN_ERROR",
+      "httpStatus": 0,
+      "message": "操作未完成，请稍后重试或联系管理员",
+      "httpDefault": false
+    },
+    {
+      "name": "NOT_ACCEPTABLE",
+      "code": "NOT_ACCEPTABLE",
+      "httpStatus": 406,
+      "message": "请求的响应格式不支持",
+      "httpDefault": true
+    },
+    {
+      "name": "PAYLOAD_TOO_LARGE",
+      "code": "PAYLOAD_TOO_LARGE",
+      "httpStatus": 413,
+      "message": "请求内容过大，请缩小后重试",
+      "httpDefault": true
+    },
+    {
+      "name": "CONVERSION_400",
+      "code": "CONVERSION_400",
+      "httpStatus": 400,
+      "message": "转化请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_401",
+      "code": "CONVERSION_401",
+      "httpStatus": 401,
+      "message": "转化请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_403",
+      "code": "CONVERSION_403",
+      "httpStatus": 403,
+      "message": "转化请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_404",
+      "code": "CONVERSION_404",
+      "httpStatus": 404,
+      "message": "转化请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_409",
+      "code": "CONVERSION_409",
+      "httpStatus": 409,
+      "message": "转化请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_503",
+      "code": "CONVERSION_503",
+      "httpStatus": 503,
+      "message": "转化结果未知，请保留原业务ID查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_RECEIPT_400",
+      "code": "NATURAL_RECEIPT_400",
+      "httpStatus": 400,
+      "message": "自然回执未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_RECEIPT_401",
+      "code": "NATURAL_RECEIPT_401",
+      "httpStatus": 401,
+      "message": "自然回执未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_RECEIPT_403",
+      "code": "NATURAL_RECEIPT_403",
+      "httpStatus": 403,
+      "message": "自然回执未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_RECEIPT_404",
+      "code": "NATURAL_RECEIPT_404",
+      "httpStatus": 404,
+      "message": "自然回执未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_RECEIPT_409",
+      "code": "NATURAL_RECEIPT_409",
+      "httpStatus": 409,
+      "message": "自然回执未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_RECEIPT_503",
+      "code": "NATURAL_RECEIPT_503",
+      "httpStatus": 503,
+      "message": "自然回执结果未知，请保留原 receiptId 查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "CLICK_RECEIPT_400",
+      "code": "CLICK_RECEIPT_400",
+      "httpStatus": 400,
+      "message": "点击请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CLICK_RECEIPT_401",
+      "code": "CLICK_RECEIPT_401",
+      "httpStatus": 401,
+      "message": "点击请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CLICK_RECEIPT_403",
+      "code": "CLICK_RECEIPT_403",
+      "httpStatus": 403,
+      "message": "点击请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CLICK_RECEIPT_404",
+      "code": "CLICK_RECEIPT_404",
+      "httpStatus": 404,
+      "message": "点击请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CLICK_RECEIPT_409",
+      "code": "CLICK_RECEIPT_409",
+      "httpStatus": 409,
+      "message": "点击请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CLICK_RECEIPT_503",
+      "code": "CLICK_RECEIPT_503",
+      "httpStatus": 503,
+      "message": "点击结果未知，请按原ID查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_RECEIPT_400",
+      "code": "CONVERSION_RECEIPT_400",
+      "httpStatus": 400,
+      "message": "CPA请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_RECEIPT_401",
+      "code": "CONVERSION_RECEIPT_401",
+      "httpStatus": 401,
+      "message": "CPA请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_RECEIPT_403",
+      "code": "CONVERSION_RECEIPT_403",
+      "httpStatus": 403,
+      "message": "CPA请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_RECEIPT_404",
+      "code": "CONVERSION_RECEIPT_404",
+      "httpStatus": 404,
+      "message": "CPA请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_RECEIPT_409",
+      "code": "CONVERSION_RECEIPT_409",
+      "httpStatus": 409,
+      "message": "CPA请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "CONVERSION_RECEIPT_503",
+      "code": "CONVERSION_RECEIPT_503",
+      "httpStatus": 503,
+      "message": "CPA结果未知，请按原ID查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "RECEIPT_400",
+      "code": "RECEIPT_400",
+      "httpStatus": 400,
+      "message": "回执请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "RECEIPT_401",
+      "code": "RECEIPT_401",
+      "httpStatus": 401,
+      "message": "回执请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "RECEIPT_403",
+      "code": "RECEIPT_403",
+      "httpStatus": 403,
+      "message": "回执请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "RECEIPT_404",
+      "code": "RECEIPT_404",
+      "httpStatus": 404,
+      "message": "回执请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "RECEIPT_409",
+      "code": "RECEIPT_409",
+      "httpStatus": 409,
+      "message": "回执请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "RECEIPT_503",
+      "code": "RECEIPT_503",
+      "httpStatus": 503,
+      "message": "账务结果未知，请按原 receiptId 查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "DELIVERY_400",
+      "code": "DELIVERY_400",
+      "httpStatus": 400,
+      "message": "交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "DELIVERY_401",
+      "code": "DELIVERY_401",
+      "httpStatus": 401,
+      "message": "交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "DELIVERY_403",
+      "code": "DELIVERY_403",
+      "httpStatus": 403,
+      "message": "交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "DELIVERY_404",
+      "code": "DELIVERY_404",
+      "httpStatus": 404,
+      "message": "交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "DELIVERY_409",
+      "code": "DELIVERY_409",
+      "httpStatus": 409,
+      "message": "交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "DELIVERY_503",
+      "code": "DELIVERY_503",
+      "httpStatus": 503,
+      "message": "交付结果未知，请保留原 operationId 查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_400",
+      "code": "NATURAL_DELIVERY_400",
+      "httpStatus": 400,
+      "message": "自然交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_401",
+      "code": "NATURAL_DELIVERY_401",
+      "httpStatus": 401,
+      "message": "自然交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_403",
+      "code": "NATURAL_DELIVERY_403",
+      "httpStatus": 403,
+      "message": "自然交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_404",
+      "code": "NATURAL_DELIVERY_404",
+      "httpStatus": 404,
+      "message": "自然交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_409",
+      "code": "NATURAL_DELIVERY_409",
+      "httpStatus": 409,
+      "message": "自然交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_503",
+      "code": "NATURAL_DELIVERY_503",
+      "httpStatus": 503,
+      "message": "自然交付结果未知，请保留原 operationId 查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_400",
+      "code": "FEED_DELIVERY_400",
+      "httpStatus": 400,
+      "message": "混排交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_401",
+      "code": "FEED_DELIVERY_401",
+      "httpStatus": 401,
+      "message": "混排交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_403",
+      "code": "FEED_DELIVERY_403",
+      "httpStatus": 403,
+      "message": "混排交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_404",
+      "code": "FEED_DELIVERY_404",
+      "httpStatus": 404,
+      "message": "混排交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_409",
+      "code": "FEED_DELIVERY_409",
+      "httpStatus": 409,
+      "message": "混排交付请求未通过校验或当前不可访问",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_503",
+      "code": "FEED_DELIVERY_503",
+      "httpStatus": 503,
+      "message": "混排交付结果未知，请保留原 operationId 查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "AUTH_INVALID_CREDENTIALS",
+      "code": "AUTH_INVALID_CREDENTIALS",
+      "httpStatus": 401,
+      "message": "用户名或密码错误",
+      "httpDefault": false
+    },
+    {
+      "name": "AUTH_TOKEN_ISSUANCE_FAILED",
+      "code": "AUTH_TOKEN_ISSUANCE_FAILED",
+      "httpStatus": 500,
+      "message": "登录服务暂时不可用，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "IDENTITY_PROPAGATION_FAILED",
+      "code": "IDENTITY_PROPAGATION_FAILED",
+      "httpStatus": 500,
+      "message": "身份传递失败，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_RESPONSE_MISMATCH",
+      "code": "NATURAL_DELIVERY_RESPONSE_MISMATCH",
+      "httpStatus": 0,
+      "message": "自然交付响应与原请求或可见政策不匹配",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_DUPLICATE_IDENTITY",
+      "code": "NATURAL_DELIVERY_DUPLICATE_IDENTITY",
+      "httpStatus": 0,
+      "message": "自然交付身份重复，未开始采集",
+      "httpDefault": false
+    },
+    {
+      "name": "NATURAL_DELIVERY_INCOMPLETE_CONTENT",
+      "code": "NATURAL_DELIVERY_INCOMPLETE_CONTENT",
+      "httpStatus": 0,
+      "message": "自然交付内容或资格不完整，未开始采集",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_RESPONSE_MISMATCH",
+      "code": "FEED_DELIVERY_RESPONSE_MISMATCH",
+      "httpStatus": 0,
+      "message": "混排响应与原请求或可见政策不匹配",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_INVALID_SLOT",
+      "code": "FEED_DELIVERY_INVALID_SLOT",
+      "httpStatus": 0,
+      "message": "混排最终位置非法",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_INVALID_AD",
+      "code": "FEED_DELIVERY_INVALID_AD",
+      "httpStatus": 0,
+      "message": "混排广告身份或正文非法",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_AD_RESULT_UNKNOWN",
+      "code": "FEED_DELIVERY_AD_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "广告结果未知，整次交付不能显示完成",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_INVALID_PREPARATION",
+      "code": "FEED_DELIVERY_INVALID_PREPARATION",
+      "httpStatus": 0,
+      "message": "广告准备结果身份非法",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_INCOMPLETE_QUALIFICATION",
+      "code": "FEED_DELIVERY_INCOMPLETE_QUALIFICATION",
+      "httpStatus": 0,
+      "message": "广告计费资格不完整，未开始采集",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_INVALID_REJECTION",
+      "code": "FEED_DELIVERY_INVALID_REJECTION",
+      "httpStatus": 0,
+      "message": "广告拒绝结果非法",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_UNSUPPORTED_KIND",
+      "code": "FEED_DELIVERY_UNSUPPORTED_KIND",
+      "httpStatus": 0,
+      "message": "混排类型不受支持",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_DUPLICATE_IDENTITY",
+      "code": "FEED_DELIVERY_DUPLICATE_IDENTITY",
+      "httpStatus": 0,
+      "message": "混排身份重复",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_INCONSISTENT_STATE",
+      "code": "FEED_DELIVERY_INCONSISTENT_STATE",
+      "httpStatus": 0,
+      "message": "混排准备状态与条目结论不一致",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_CHANGED_PLAN",
+      "code": "FEED_DELIVERY_CHANGED_PLAN",
+      "httpStatus": 0,
+      "message": "恢复响应改变了已冻结混排",
+      "httpDefault": false
+    },
+    {
+      "name": "FEED_DELIVERY_CHANGED_PREPARATION",
+      "code": "FEED_DELIVERY_CHANGED_PREPARATION",
+      "httpStatus": 0,
+      "message": "恢复响应改变了原广告准备结论",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_BUDGET_ACCOUNT_NOT_FOUND",
+      "code": "RPC_BUDGET_ACCOUNT_NOT_FOUND",
+      "httpStatus": 0,
+      "message": "当前未查到账户",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_BUDGET_COMMAND_NOT_FOUND",
+      "code": "RPC_BUDGET_COMMAND_NOT_FOUND",
+      "httpStatus": 0,
+      "message": "当前未查到命令结果",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_BUDGET_CALLER_FORBIDDEN",
+      "code": "RPC_BUDGET_CALLER_FORBIDDEN",
+      "httpStatus": 0,
+      "message": "调用方无账务权限",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_BUDGET_PAYLOAD_CONFLICT",
+      "code": "RPC_BUDGET_PAYLOAD_CONFLICT",
+      "httpStatus": 0,
+      "message": "commandId 已用于不同预算命令",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_BUDGET_INVALID_ARGUMENT",
+      "code": "RPC_BUDGET_INVALID_ARGUMENT",
+      "httpStatus": 0,
+      "message": "预算命令参数非法",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_BUDGET_RESULT_UNKNOWN",
+      "code": "RPC_BUDGET_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "账务结果未知，请保留原 commandId 查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_DELIVERY_FEED_DISABLED",
+      "code": "RPC_DELIVERY_FEED_DISABLED",
+      "httpStatus": 0,
+      "message": "sandbox feed 候选未启用",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_DELIVERY_NOT_FOUND",
+      "code": "RPC_DELIVERY_NOT_FOUND",
+      "httpStatus": 0,
+      "message": "当前未观察到准备结果",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_DELIVERY_FORBIDDEN",
+      "code": "RPC_DELIVERY_FORBIDDEN",
+      "httpStatus": 0,
+      "message": "交付证明或主体不匹配",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_DELIVERY_CONFLICT",
+      "code": "RPC_DELIVERY_CONFLICT",
+      "httpStatus": 0,
+      "message": "交付标识负载冲突",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_DELIVERY_INVALID_ARGUMENT",
+      "code": "RPC_DELIVERY_INVALID_ARGUMENT",
+      "httpStatus": 0,
+      "message": "交付请求非法",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_DELIVERY_RESULT_UNKNOWN",
+      "code": "RPC_DELIVERY_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "结果未知，请按原 ID 查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECEIPT_NOT_FOUND",
+      "code": "RPC_RECEIPT_NOT_FOUND",
+      "httpStatus": 0,
+      "message": "当前未观察到回执结果",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECEIPT_CONFLICT",
+      "code": "RPC_RECEIPT_CONFLICT",
+      "httpStatus": 0,
+      "message": "回执负载冲突",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECEIPT_FORBIDDEN",
+      "code": "RPC_RECEIPT_FORBIDDEN",
+      "httpStatus": 0,
+      "message": "资格或主体无效",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECEIPT_INVALID_ARGUMENT",
+      "code": "RPC_RECEIPT_INVALID_ARGUMENT",
+      "httpStatus": 0,
+      "message": "回执格式非法",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECEIPT_RESULT_UNKNOWN",
+      "code": "RPC_RECEIPT_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "账务结果未知，请保留原 receiptId 查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CLICK_NOT_FOUND",
+      "code": "RPC_CLICK_NOT_FOUND",
+      "httpStatus": 0,
+      "message": "当前未观察到原结果",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CLICK_FORBIDDEN",
+      "code": "RPC_CLICK_FORBIDDEN",
+      "httpStatus": 0,
+      "message": "点击证明或主体无效",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CLICK_CONFLICT",
+      "code": "RPC_CLICK_CONFLICT",
+      "httpStatus": 0,
+      "message": "点击标识负载冲突",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CLICK_INVALID_ARGUMENT",
+      "code": "RPC_CLICK_INVALID_ARGUMENT",
+      "httpStatus": 0,
+      "message": "点击请求格式非法",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CLICK_RESULT_UNKNOWN",
+      "code": "RPC_CLICK_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "结果未知，请保留原ID查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CONVERSION_NOT_FOUND",
+      "code": "RPC_CONVERSION_NOT_FOUND",
+      "httpStatus": 0,
+      "message": "当前未观察到原结果",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CONVERSION_FORBIDDEN",
+      "code": "RPC_CONVERSION_FORBIDDEN",
+      "httpStatus": 0,
+      "message": "CPA证明或主体无效",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CONVERSION_CONFLICT",
+      "code": "RPC_CONVERSION_CONFLICT",
+      "httpStatus": 0,
+      "message": "CPA标识负载冲突",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CONVERSION_INVALID_ARGUMENT",
+      "code": "RPC_CONVERSION_INVALID_ARGUMENT",
+      "httpStatus": 0,
+      "message": "CPA请求格式非法",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CONVERSION_RESULT_UNKNOWN",
+      "code": "RPC_CONVERSION_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "结果未知，请保留原ID查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "BUDGET_INVALID_ARGUMENT",
+      "code": "BUDGET_INVALID_ARGUMENT",
+      "httpStatus": 400,
+      "message": "预算命令参数非法",
+      "httpDefault": false,
+      "wireCode": "BAD_REQUEST"
+    },
+    {
+      "name": "BUDGET_COMMAND_CONFLICT",
+      "code": "BUDGET_COMMAND_CONFLICT",
+      "httpStatus": 409,
+      "message": "commandId 已用于不同预算命令",
+      "httpDefault": false,
+      "wireCode": "CONFLICT"
+    },
+    {
+      "name": "BUDGET_RESULT_NOT_OBSERVED",
+      "code": "BUDGET_RESULT_NOT_OBSERVED",
+      "httpStatus": 404,
+      "message": "当前未查到账户或命令；在途命令请保留原 commandId 查询或重试",
+      "httpDefault": false,
+      "wireCode": "NOT_FOUND"
+    },
+    {
+      "name": "BUDGET_RESULT_UNKNOWN",
+      "code": "BUDGET_RESULT_UNKNOWN",
+      "httpStatus": 503,
+      "message": "账务结果未知，请保留原 commandId 查询或重试",
+      "httpDefault": false,
+      "wireCode": "SERVICE_UNAVAILABLE"
+    },
+    {
+      "name": "BUDGET_RESPONSE_INVALID",
+      "code": "BUDGET_RESPONSE_INVALID",
+      "httpStatus": 502,
+      "message": "账务响应无法验证，请保留原 commandId 查询",
+      "httpDefault": false,
+      "wireCode": "BAD_GATEWAY"
+    },
+    {
+      "name": "BUDGET_DEPENDENCY_UNAVAILABLE",
+      "code": "BUDGET_DEPENDENCY_UNAVAILABLE",
+      "httpStatus": 503,
+      "message": "账务服务暂不可用，请保留原 commandId 查询或重试",
+      "httpDefault": false,
+      "wireCode": "SERVICE_UNAVAILABLE"
+    },
+    {
+      "name": "RPC_INTERNAL_CALLER_FORBIDDEN",
+      "code": "RPC_INTERNAL_CALLER_FORBIDDEN",
+      "httpStatus": 0,
+      "message": "内部调用方无服务访问权限",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_INTERNAL_ACCESS_FAILURE",
+      "code": "RPC_INTERNAL_ACCESS_FAILURE",
+      "httpStatus": 0,
+      "message": "内部服务身份不可用，请保留原ID查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_DELIVERY_REPLY_INVALID",
+      "code": "RPC_DELIVERY_REPLY_INVALID",
+      "httpStatus": 0,
+      "message": "交付响应无法验证，请保留原 operationId 查询",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECEIPT_REPLY_INVALID",
+      "code": "RPC_RECEIPT_REPLY_INVALID",
+      "httpStatus": 0,
+      "message": "账务响应无法验证，请保留原 receiptId 查询",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CLICK_REPLY_INVALID",
+      "code": "RPC_CLICK_REPLY_INVALID",
+      "httpStatus": 0,
+      "message": "点击响应无法验证，请按原ID查询",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CONVERSION_REPLY_INVALID",
+      "code": "RPC_CONVERSION_REPLY_INVALID",
+      "httpStatus": 0,
+      "message": "CPA响应无法验证，请按原ID查询",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_AD_QUERY_FAILED",
+      "code": "RPC_AD_QUERY_FAILED",
+      "httpStatus": 0,
+      "message": "广告查询暂不可用",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_AD_REPORT_QUERY_FAILED",
+      "code": "RPC_AD_REPORT_QUERY_FAILED",
+      "httpStatus": 0,
+      "message": "广告报表查询暂不可用",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_AD_WRITE_RESULT_UNKNOWN",
+      "code": "RPC_AD_WRITE_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "广告写入结果未知，请核查原业务记录",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_CONTENT_QUERY_FAILED",
+      "code": "RPC_CONTENT_QUERY_FAILED",
+      "httpStatus": 0,
+      "message": "内容查询暂不可用",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_USER_QUERY_FAILED",
+      "code": "RPC_USER_QUERY_FAILED",
+      "httpStatus": 0,
+      "message": "用户偏好查询暂不可用",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_USER_WRITE_RESULT_UNKNOWN",
+      "code": "RPC_USER_WRITE_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "用户偏好保存结果未知",
+      "httpDefault": false
+    },
+    {
+      "name": "AD_WRITE_RESULT_UNKNOWN",
+      "code": "AD_WRITE_RESULT_UNKNOWN",
+      "httpStatus": 503,
+      "message": "广告回传结果未知，请核查原业务记录，避免重复提交",
+      "httpDefault": false
+    },
+    {
+      "name": "USER_INTEREST_WRITE_RESULT_UNKNOWN",
+      "code": "USER_INTEREST_WRITE_RESULT_UNKNOWN",
+      "httpStatus": 503,
+      "message": "兴趣保存结果未知，请稍后核查",
+      "httpDefault": false
+    },
+    {
+      "name": "USER_INTEREST_QUERY_FAILED",
+      "code": "USER_INTEREST_QUERY_FAILED",
+      "httpStatus": 503,
+      "message": "兴趣信息暂时无法读取，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_METRICS_UNAVAILABLE",
+      "code": "CONSOLE_METRICS_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "系统指标暂时不可用，请检查观测服务与查询配置",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_HEALTH_TARGET_MISSING",
+      "code": "CONSOLE_HEALTH_TARGET_MISSING",
+      "httpStatus": 0,
+      "message": "未配置健康探测地址",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_HEALTH_UNAVAILABLE",
+      "code": "CONSOLE_HEALTH_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "健康探测暂时不可达",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_HEALTH_HTTP_FAILED",
+      "code": "CONSOLE_HEALTH_HTTP_FAILED",
+      "httpStatus": 0,
+      "message": "健康探测返回非成功状态",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_HEALTH_STATUS_UNKNOWN",
+      "code": "CONSOLE_HEALTH_STATUS_UNKNOWN",
+      "httpStatus": 0,
+      "message": "健康状态未知，请检查探测结果",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_HEALTH_UNHEALTHY",
+      "code": "CONSOLE_HEALTH_UNHEALTHY",
+      "httpStatus": 0,
+      "message": "服务健康检查未通过",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_DIAGNOSIS_CHECK_FAILED",
+      "code": "CONSOLE_DIAGNOSIS_CHECK_FAILED",
+      "httpStatus": 0,
+      "message": "诊断检查未完成，请检查对应服务或报表",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_DIAGNOSIS_INCOMPLETE",
+      "code": "CONSOLE_DIAGNOSIS_INCOMPLETE",
+      "httpStatus": 0,
+      "message": "诊断数据缺失或无效，暂时无法判定正常",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_REPORT_UNAVAILABLE",
+      "code": "CONSOLE_REPORT_UNAVAILABLE",
+      "httpStatus": 503,
+      "message": "报表暂时不可用，请检查数据源或稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_REPORT_READ_FAILED",
+      "code": "CONSOLE_REPORT_READ_FAILED",
+      "httpStatus": 500,
+      "message": "报表内容无法读取，请检查文件或稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_USER_DATA_UNAVAILABLE",
+      "code": "CONSOLE_USER_DATA_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "该部分用户数据暂时无法读取，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_USER_REALTIME_UNAVAILABLE",
+      "code": "CONSOLE_USER_REALTIME_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "用户实时态暂时无法读取，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_ITEM_QUERY_FAILED",
+      "code": "CONSOLE_ITEM_QUERY_FAILED",
+      "httpStatus": 503,
+      "message": "物品信息暂时无法读取，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_UNKNOWN",
+      "code": "JOB_UNKNOWN",
+      "httpStatus": 0,
+      "message": "作业名称不存在，请检查 --job 或 --targets",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_INVALID_ARGUMENT",
+      "code": "JOB_INVALID_ARGUMENT",
+      "httpStatus": 0,
+      "message": "作业参数或依赖计划不合法，请检查参数和作业依赖",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_EXECUTION_FAILED",
+      "code": "JOB_EXECUTION_FAILED",
+      "httpStatus": 0,
+      "message": "作业执行失败，可能已有部分结果，请核对状态后再重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_DEPENDENCY_FAILED",
+      "code": "JOB_DEPENDENCY_FAILED",
+      "httpStatus": 0,
+      "message": "上游作业未完成，本作业尚未执行",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_ALREADY_RUNNING",
+      "code": "JOB_ALREADY_RUNNING",
+      "httpStatus": 0,
+      "message": "已有作业管线在执行，请等待完成后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_LOCK_UNAVAILABLE",
+      "code": "JOB_LOCK_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "无法确认作业执行锁，本次未开始执行，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_STATUS_WRITE_FAILED",
+      "code": "JOB_STATUS_WRITE_FAILED",
+      "httpStatus": 0,
+      "message": "作业状态未能确认，业务效果可能已生效，请核对后再重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_STATUS_INVALID",
+      "code": "JOB_STATUS_INVALID",
+      "httpStatus": 0,
+      "message": "作业状态记录无法识别，当前结果未知，请核对执行记录",
+      "httpDefault": false
+    },
+    {
+      "name": "CONSOLE_OPS_UNAVAILABLE",
+      "code": "CONSOLE_OPS_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "运行配置与作业状态暂时无法读取，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_LOCK_RELEASE_FAILED",
+      "code": "JOB_LOCK_RELEASE_FAILED",
+      "httpStatus": 0,
+      "message": "作业执行已结束，但锁释放未能确认，请核对锁状态后再运行",
+      "httpDefault": false
+    },
+    {
+      "name": "STREAM_CATEGORY_LOAD_FAILED",
+      "code": "STREAM_CATEGORY_LOAD_FAILED",
+      "httpStatus": 0,
+      "message": "物品类目加载失败，实时特征作业未就绪，请检查数据源后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_EMBEDDING_QUOTA_EXHAUSTED",
+      "code": "JOB_EMBEDDING_QUOTA_EXHAUSTED",
+      "httpStatus": 0,
+      "message": "向量化配额耗尽，本次回填未完成；已有结果保留，可在配额恢复后使用 --skip-existing 续跑",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_EMBEDDING_PARTIAL_FAILED",
+      "code": "JOB_EMBEDDING_PARTIAL_FAILED",
+      "httpStatus": 0,
+      "message": "部分向量回填失败，已有结果保留，请核对失败项后使用 --skip-existing 续跑",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_EMBEDDING_INVALID_RESULT",
+      "code": "JOB_EMBEDDING_INVALID_RESULT",
+      "httpStatus": 0,
+      "message": "向量结果的维度或数值不合法，请检查模型配置与响应",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_REPORT_INPUT_UNAVAILABLE",
+      "code": "JOB_REPORT_INPUT_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "报表输入目录不存在或不可读取，请检查 --eval-dir 与上游产物",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_REPORT_PARTIAL_FAILED",
+      "code": "JOB_REPORT_PARTIAL_FAILED",
+      "httpStatus": 0,
+      "message": "部分报表未能发布，已发布结果保留，请修复输入或数据源后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_INTERRUPTED",
+      "code": "JOB_INTERRUPTED",
+      "httpStatus": 0,
+      "message": "作业被中断，可能已有部分结果，请核对后再运行",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_INPUT_UNAVAILABLE",
+      "code": "JOB_INPUT_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "导入文件不存在或不可读取，请检查输入路径并先生成上游产物",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_INPUT_INVALID",
+      "code": "JOB_INPUT_INVALID",
+      "httpStatus": 0,
+      "message": "输入数据格式或数值不合法，请检查输入文件；可能已有部分结果",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_IMPORT_PARTIAL_FAILED",
+      "code": "JOB_IMPORT_PARTIAL_FAILED",
+      "httpStatus": 0,
+      "message": "部分输入行未能导入，已有结果保留，请修复文件后重跑",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_R9_REQUIRED_GROUP_EMPTY",
+      "code": "JOB_R9_REQUIRED_GROUP_EMPTY",
+      "httpStatus": 0,
+      "message": "R9 要求三组向量均非空，请先生成全部输入产物",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_R9_INVALID_VECTOR",
+      "code": "JOB_R9_INVALID_VECTOR",
+      "httpStatus": 0,
+      "message": "R9 向量须为64维有限数值并近似L2归一化，请检查训练产物",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_R9_INVALID_IDENTITY",
+      "code": "JOB_R9_INVALID_IDENTITY",
+      "httpStatus": 0,
+      "message": "R9 向量版本为空或同组身份重复，请检查输入文件",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_R9_VERSION_MISMATCH",
+      "code": "JOB_R9_VERSION_MISMATCH",
+      "httpStatus": 0,
+      "message": "R9 三组向量必须使用同一个模型版本，请检查输入产物",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_R9_NO_INPUT",
+      "code": "JOB_R9_NO_INPUT",
+      "httpStatus": 0,
+      "message": "没有可发布的R9向量，本次未发布，请先生成输入产物",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_POPULARITY_FALLBACK",
+      "code": "JOB_POPULARITY_FALLBACK",
+      "httpStatus": 0,
+      "message": "缺少可选评分文件，本次使用0热度导入物品，后续补齐评分后可重跑",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_BEHAVIOR",
+      "code": "JOB_NO_BEHAVIOR",
+      "httpStatus": 0,
+      "message": "没有符合条件的行为数据，本次未更新热榜；请检查输入来源与时间范围",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_ITEMS",
+      "code": "JOB_NO_ITEMS",
+      "httpStatus": 0,
+      "message": "物品语料为空，本次未更新；请先导入物品或检查目录来源",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_POSITIVE_FEEDBACK",
+      "code": "JOB_NO_POSITIVE_FEEDBACK",
+      "httpStatus": 0,
+      "message": "没有符合条件的正反馈，本次未生成结果；请检查行为输入与评分阈值",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_CATEGORY_STATS",
+      "code": "JOB_NO_CATEGORY_STATS",
+      "httpStatus": 0,
+      "message": "没有可关联的类目行为，本次未更新统计；请检查物品类目与行为来源",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_ITEM_VECTORS",
+      "code": "JOB_NO_ITEM_VECTORS",
+      "httpStatus": 0,
+      "message": "没有可用物品向量，本次未更新用户向量；请先完成物品向量回填",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_USER_VECTORS",
+      "code": "JOB_NO_USER_VECTORS",
+      "httpStatus": 0,
+      "message": "正反馈未命中可用物品向量，本次未更新用户向量；请检查输入覆盖范围",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_RECALL_OUTPUT",
+      "code": "JOB_NO_RECALL_OUTPUT",
+      "httpStatus": 0,
+      "message": "输入未形成可发布的相似召回列表；请检查共现数据与过滤参数",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_RATINGS",
+      "code": "JOB_NO_RATINGS",
+      "httpStatus": 0,
+      "message": "没有评分事件，本次未生成样本；请先导入行为或检查输入来源",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_IMPRESSIONS",
+      "code": "JOB_NO_IMPRESSIONS",
+      "httpStatus": 0,
+      "message": "没有曝光事件，本次未生成样本；请先积累曝光或运行 sim-rec-events",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_AD_CLICKS",
+      "code": "JOB_NO_AD_CLICKS",
+      "httpStatus": 0,
+      "message": "没有符合条件的广告点击，本次未生成样本；请检查输入或运行 sim-ad-events",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_MATURE_ASSIGNMENTS",
+      "code": "JOB_NO_MATURE_ASSIGNMENTS",
+      "httpStatus": 0,
+      "message": "没有已成熟的实验分配，本次未生成样本；请检查 as-of、时间范围与归因窗口",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_SAMPLES_ALL_NEGATIVE",
+      "code": "JOB_SAMPLES_ALL_NEGATIVE",
+      "httpStatus": 0,
+      "message": "样本已生成，但全部为负标签；请检查曝光后的正反馈与归因窗口再训练",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_SAMPLES_MISSING_ITEM",
+      "code": "JOB_SAMPLES_MISSING_ITEM",
+      "httpStatus": 0,
+      "message": "样本已生成，但已跳过无物品关联的广告点击；请检查广告物品映射及样本覆盖范围",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_SAMPLE_OUTPUT",
+      "code": "JOB_NO_SAMPLE_OUTPUT",
+      "httpStatus": 0,
+      "message": "没有可用样本产出，输出可能仅含表头；请补齐广告物品关联后重新生成",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_GENERATION_INPUT_EMPTY",
+      "code": "JOB_GENERATION_INPUT_EMPTY",
+      "httpStatus": 0,
+      "message": "输入物品为空，未生成新数据；如启用了 clear，旧数据可能已清除，请补齐物品后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_ADS",
+      "code": "JOB_NO_ADS",
+      "httpStatus": 0,
+      "message": "没有可用广告，未生成模拟事件；请先运行 seed-ads 或检查广告目录",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_SEED_CLEAR_FAILED",
+      "code": "JOB_SEED_CLEAR_FAILED",
+      "httpStatus": 0,
+      "message": "清理未完整完成，尚未开始生成广告；部分旧数据可能已清除，请检查存储并核对后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_CREATIVE_INPUT_UNAVAILABLE",
+      "code": "JOB_CREATIVE_INPUT_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "创意目录读取失败，未开始生成事件；请检查分片表与连接后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_CREATIVE_ATTRIBUTION_UNAVAILABLE",
+      "code": "JOB_CREATIVE_ATTRIBUTION_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "创意目录为空，模拟事件仍已生成，但不包含创意归因；请补齐创意后再评估创意效果",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_EVALUATION_USERS",
+      "code": "JOB_NO_EVALUATION_USERS",
+      "httpStatus": 0,
+      "message": "没有可评估的测试正例，请检查评分数据、时间切分和历史物品过滤条件",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_EVALUATION_OUTPUT",
+      "code": "JOB_NO_EVALUATION_OUTPUT",
+      "httpStatus": 0,
+      "message": "没有可用的评估结果，请检查召回候选与历史过滤条件；已生成的零用户报告不能用于效果判断",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_CALIBRATION_SAMPLES_INSUFFICIENT",
+      "code": "JOB_CALIBRATION_SAMPLES_INSUFFICIENT",
+      "httpStatus": 0,
+      "message": "校准样本不足，原曲线保持不变；请增加有效用户或候选，或调整分箱数",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_TUNING_STRATEGY_UNSUPPORTED",
+      "code": "JOB_TUNING_STRATEGY_UNSUPPORTED",
+      "httpStatus": 0,
+      "message": "调参仅支持 mmoe 或 din 多目标策略，请检查 strategy 参数",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_MODEL_HEADS_UNAVAILABLE",
+      "code": "JOB_MODEL_HEADS_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "没有可用的 pCTR/pCVR 模型输出，请确认多目标模型已启用且加载成功",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_MODEL_HEADS_PARTIAL",
+      "code": "JOB_MODEL_HEADS_PARTIAL",
+      "httpStatus": 0,
+      "message": "部分候选缺少 pCTR/pCVR，已过滤这些候选；结果仅覆盖可用的模型输出",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_EVALUATION_RESULT_INVALID",
+      "code": "JOB_EVALUATION_RESULT_INVALID",
+      "httpStatus": 0,
+      "message": "模型输出或评估计算包含无效数值，请检查模型及调参范围后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_EVALUATION_PARTIAL_FAILED",
+      "code": "JOB_EVALUATION_PARTIAL_FAILED",
+      "httpStatus": 0,
+      "message": "部分用户评估失败，作业未完整完成；已生成的部分结果可能保留，请修复依赖或模型输出后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_BUCKET_IMPRESSIONS",
+      "code": "JOB_NO_BUCKET_IMPRESSIONS",
+      "httpStatus": 0,
+      "message": "没有满足条件的分桶曝光数据，未生成报表；请检查曝光采集、时间窗口和筛选条件",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_CUPED_START_REQUIRED",
+      "code": "JOB_CUPED_START_REQUIRED",
+      "httpStatus": 0,
+      "message": "启用 CUPED 时必须提供 since 实验开始时间，请补齐参数后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_DELAY_SAMPLES_INSUFFICIENT",
+      "code": "JOB_DELAY_SAMPLES_INSUFFICIENT",
+      "httpStatus": 0,
+      "message": "可用转化延迟样本不足，原延迟模型保持不变；请补齐数据或调整采样条件后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_DELAY_MODEL_INVALID",
+      "code": "JOB_DELAY_MODEL_INVALID",
+      "httpStatus": 0,
+      "message": "转化延迟均值或模型参数无效，原延迟模型保持不变；请检查延迟样本后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_AUDIENCE_SEEDS",
+      "code": "JOB_NO_AUDIENCE_SEEDS",
+      "httpStatus": 0,
+      "message": "没有种子人群，未更新人群包；请先写入种子用户后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_AUDIENCE_VECTORS_UNAVAILABLE",
+      "code": "JOB_AUDIENCE_VECTORS_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "有人群缺少可用种子向量，未完整更新；成功人群可能已更新，缺失人群原包保留，请补齐向量后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_EXPLORATION_EMPTY_SNAPSHOT",
+      "code": "JOB_EXPLORATION_EMPTY_SNAPSHOT",
+      "httpStatus": 0,
+      "message": "本次没有广告事件，全局曝光总数已发布为 0；未出现的广告与创意旧统计保留，请确认输入窗口",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_BEHAVIOR_SOURCE_INVALID",
+      "code": "JOB_BEHAVIOR_SOURCE_INVALID",
+      "httpStatus": 0,
+      "message": "行为数据来源不支持，请使用 user_behavior 或 behavior_log",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_ITEM_SOURCE_INVALID",
+      "code": "JOB_ITEM_SOURCE_INVALID",
+      "httpStatus": 0,
+      "message": "物品数据来源不支持，请使用 item 或 item_local",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_AD_EVENT_SOURCE_INVALID",
+      "code": "JOB_AD_EVENT_SOURCE_INVALID",
+      "httpStatus": 0,
+      "message": "广告事件来源不支持，请使用 ad_event 或 ad_event_log",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_AD_CALIBRATION_SAMPLES_INSUFFICIENT",
+      "code": "JOB_AD_CALIBRATION_SAMPLES_INSUFFICIENT",
+      "httpStatus": 0,
+      "message": "广告校准样本不足，原曲线保持不变；请补齐有效曝光与点击数据或调整分箱数",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_AD_CALIBRATION_INPUT_INVALID",
+      "code": "JOB_AD_CALIBRATION_INPUT_INVALID",
+      "httpStatus": 0,
+      "message": "广告校准输入或计算结果包含无效数值，原曲线保持不变；请检查预测值与数据后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_AD_REPORT_DATA",
+      "code": "JOB_NO_AD_REPORT_DATA",
+      "httpStatus": 0,
+      "message": "没有符合条件的广告曝光数据，本次未生成报表；请检查事件采集和时间条件",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_INVALID_CLICK_COUNT_UNAVAILABLE",
+      "code": "JOB_INVALID_CLICK_COUNT_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "无效点击计数无法确认，本次报表未完成；请检查广告事件来源后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_ATTRIBUTION_MODEL_FALLBACK",
+      "code": "JOB_ATTRIBUTION_MODEL_FALLBACK",
+      "httpStatus": 0,
+      "message": "归因模型不受支持，本次使用 position 模型；请检查 model 参数",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_ATTRIBUTION_CONVERSIONS",
+      "code": "JOB_NO_ATTRIBUTION_CONVERSIONS",
+      "httpStatus": 0,
+      "message": "没有可归因的转化事件，本次未生成报表；请检查事件采集和时间窗口",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_REPORT_OUTPUT_FAILED",
+      "code": "JOB_REPORT_OUTPUT_FAILED",
+      "httpStatus": 0,
+      "message": "报表写入未完成，可能留下部分文件；请检查输出目录和磁盘后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_AD_QUALITY_INPUT",
+      "code": "JOB_NO_AD_QUALITY_INPUT",
+      "httpStatus": 0,
+      "message": "没有广告质量度所需的曝光数据，原结果保持不变；请检查事件来源和时间窗口",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_AD_QUALITY_OUTPUT",
+      "code": "JOB_NO_AD_QUALITY_OUTPUT",
+      "httpStatus": 0,
+      "message": "没有广告达到质量度计算门槛，原结果保持不变；请补齐数据或调整最少曝光数",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_AD_QUALITY_INPUT_INVALID",
+      "code": "JOB_AD_QUALITY_INPUT_INVALID",
+      "httpStatus": 0,
+      "message": "广告质量度输入或计算结果无效，可能已有部分结果更新；请检查统计值和先验参数后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_AD_QUALITY_PUBLICATION_FAILED",
+      "code": "JOB_AD_QUALITY_PUBLICATION_FAILED",
+      "httpStatus": 0,
+      "message": "广告质量度发布未完成，Redis 或报表可能已部分写入；请核对已有结果并修复依赖后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_DATA_QUALITY_CHECK_FAILED",
+      "code": "JOB_DATA_QUALITY_CHECK_FAILED",
+      "httpStatus": 0,
+      "message": "部分数据质量检查失败，巡检尚未完成；请查看各项状态并修复数据或依赖后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_DATA_QUALITY_INCOMPLETE",
+      "code": "JOB_DATA_QUALITY_INCOMPLETE",
+      "httpStatus": 0,
+      "message": "数据质量检查缺少有效数据或完整状态，无法确认巡检通过；请补齐数据后重新运行",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_DATA_QUALITY_BREACHED",
+      "code": "JOB_DATA_QUALITY_BREACHED",
+      "httpStatus": 0,
+      "message": "数据质量巡检已完成，发现指标越阈值；请检查报表中的对应指标",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_NO_OCPC_TARGET",
+      "code": "JOB_NO_OCPC_TARGET",
+      "httpStatus": 0,
+      "message": "未找到可校准的 oCPC 广告目标，请补齐广告配置后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_OCPC_DELAY_MISSING",
+      "code": "JOB_OCPC_DELAY_MISSING",
+      "httpStatus": 0,
+      "message": "延迟转化模型缺失，本次使用原始转化计数；可先生成延迟模型再重新校准",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_OCPC_INVALID_DATA",
+      "code": "JOB_OCPC_INVALID_DATA",
+      "httpStatus": 0,
+      "message": "oCPC 校准数据或模型无效；部分广告主系数可能已更新，请修复数据后重新运行",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_OCPC_FAILED",
+      "code": "JOB_OCPC_FAILED",
+      "httpStatus": 0,
+      "message": "oCPC 校准未完成；部分广告主系数可能已更新，请检查数据源和发布状态后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_MULTIMODAL_NO_INPUT",
+      "code": "JOB_MULTIMODAL_NO_INPUT",
+      "httpStatus": 0,
+      "message": "没有可融合的多模态输入，未更新向量；请检查海报目录与文本向量",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_MULTIMODAL_UNSUPPORTED",
+      "code": "JOB_MULTIMODAL_UNSUPPORTED",
+      "httpStatus": 0,
+      "message": "当前模型不支持所需的图像向量，回填未完成；部分物品可能已更新，请检查模型后核对回填范围",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_MULTIMODAL_PARTIAL_FAILED",
+      "code": "JOB_MULTIMODAL_PARTIAL_FAILED",
+      "httpStatus": 0,
+      "message": "多模态回填未完整完成，部分物品可能已更新；请检查图像、向量结果及数据源后核对回填范围",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_BANDIT_NO_INPUT",
+      "code": "JOB_BANDIT_NO_INPUT",
+      "httpStatus": 0,
+      "message": "缺少可用推荐曝光，原 Bandit 模型保持不变；请补齐曝光数据后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_BANDIT_MODEL_FALLBACK",
+      "code": "JOB_BANDIT_MODEL_FALLBACK",
+      "httpStatus": 0,
+      "message": "增量 Bandit 模型缺失或不兼容，本次从零累计；请核对输入窗口与模型版本",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_BANDIT_MODEL_INVALID",
+      "code": "JOB_BANDIT_MODEL_INVALID",
+      "httpStatus": 0,
+      "message": "Bandit 特征或模型包含无效数值，未发布新模型；请检查特征和模型状态",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_BANDIT_FAILED",
+      "code": "JOB_BANDIT_FAILED",
+      "httpStatus": 0,
+      "message": "Bandit 作业未完成，请检查依赖并核对模型发布状态后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_FTRL_NO_INPUT",
+      "code": "JOB_FTRL_NO_INPUT",
+      "httpStatus": 0,
+      "message": "FTRL 训练物品为空或正样本少于100条，原模型保持不变；请补齐训练输入",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_FTRL_MODEL_FALLBACK",
+      "code": "JOB_FTRL_MODEL_FALLBACK",
+      "httpStatus": 0,
+      "message": "增量 FTRL 状态缺失或无效，本次从零训练；请核对输入窗口与模型状态",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_FTRL_MODEL_INVALID",
+      "code": "JOB_FTRL_MODEL_INVALID",
+      "httpStatus": 0,
+      "message": "FTRL 训练状态或权重包含无效数值，未发布新模型；请检查训练参数与状态",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_FTRL_FAILED",
+      "code": "JOB_FTRL_FAILED",
+      "httpStatus": 0,
+      "message": "FTRL 作业未完成，权重和续训状态可能仅部分更新；请核对两个发布结果后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "UI_RENDER_FAILED",
+      "code": "UI_RENDER_FAILED",
+      "httpStatus": 0,
+      "message": "页面渲染失败，请重试或切换到其他页面",
+      "httpDefault": false
+    },
+    {
+      "name": "CLIPBOARD_UNAVAILABLE",
+      "code": "CLIPBOARD_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "复制失败，请检查剪贴板权限或手动选择内容复制",
+      "httpDefault": false
+    },
+    {
+      "name": "SEARCH_QUERY_REQUIRED",
+      "code": "SEARCH_QUERY_REQUIRED",
+      "httpStatus": 0,
+      "message": "请输入搜索词后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "OIDC_TENANT_REQUIRED",
+      "code": "OIDC_TENANT_REQUIRED",
+      "httpStatus": 0,
+      "message": "请输入租户",
+      "httpDefault": false
+    },
+    {
+      "name": "OIDC_CONFIGURATION_INVALID",
+      "code": "OIDC_CONFIGURATION_INVALID",
+      "httpStatus": 0,
+      "message": "OIDC 租户或 clientId 配置不完整或不一致，请联系管理员",
+      "httpDefault": false
+    },
+    {
+      "name": "OIDC_TENANT_NOT_ALLOWED",
+      "code": "OIDC_TENANT_NOT_ALLOWED",
+      "httpStatus": 0,
+      "message": "当前租户尚未开放，请使用系统配置的租户",
+      "httpDefault": false
+    },
+    {
+      "name": "OIDC_TOKEN_INVALID",
+      "code": "OIDC_TOKEN_INVALID",
+      "httpStatus": 0,
+      "message": "登录凭证无法解析，请重新登录",
+      "httpDefault": false
+    },
+    {
+      "name": "AUTH_MODE_UNSUPPORTED",
+      "code": "AUTH_MODE_UNSUPPORTED",
+      "httpStatus": 0,
+      "message": "当前认证模式不支持 legacy 登录，请使用统一登录",
+      "httpDefault": false
+    },
+    {
+      "name": "OIDC_STATE_INVALID",
+      "code": "OIDC_STATE_INVALID",
+      "httpStatus": 0,
+      "message": "登录会话不匹配，链接可能已过期或被重放，请重新登录",
+      "httpDefault": false
+    },
+    {
+      "name": "OIDC_CODE_INVALID",
+      "code": "OIDC_CODE_INVALID",
+      "httpStatus": 0,
+      "message": "授权码已失效或已使用，请重新登录",
+      "httpDefault": false
+    },
+    {
+      "name": "OIDC_LOGIN_FAILED",
+      "code": "OIDC_LOGIN_FAILED",
+      "httpStatus": 0,
+      "message": "统一登录未完成，请重新登录或检查认证服务",
+      "httpDefault": false
+    },
+    {
+      "name": "DELIVERY_RESPONSE_MISMATCH",
+      "code": "DELIVERY_RESPONSE_MISMATCH",
+      "httpStatus": 0,
+      "message": "交付响应与原请求身份不匹配，请保留原 operationId 查询",
+      "httpDefault": false
+    },
+    {
+      "name": "DELIVERY_STORAGE_UNAVAILABLE",
+      "code": "DELIVERY_STORAGE_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "交付无法写入会话存储，请保留原 operationId；刷新后无法自动恢复",
+      "httpDefault": false
+    },
+    {
+      "name": "EXPERIMENT_STORE_UNAVAILABLE",
+      "code": "EXPERIMENT_STORE_UNAVAILABLE",
+      "httpStatus": 0,
+      "message": "实验配置存储不可用，本次未执行写入，请检查存储配置后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "EXPERIMENT_WRITE_UNCONFIRMED",
+      "code": "EXPERIMENT_WRITE_UNCONFIRMED",
+      "httpStatus": 0,
+      "message": "实验配置写入结果未能确认，可能已有部分配置生效，请刷新并核对实际配置",
+      "httpDefault": false
+    },
+    {
+      "name": "ADVERTISER_RESPONSE_INVALID",
+      "code": "ADVERTISER_RESPONSE_INVALID",
+      "httpStatus": 0,
+      "message": "广告管理数据不完整或标识无法精确读取，请刷新或联系管理员",
+      "httpDefault": false
+    },
+    {
+      "name": "SANDBOX_ACTION_RESPONSE_INVALID",
+      "code": "SANDBOX_ACTION_RESPONSE_INVALID",
+      "httpStatus": 0,
+      "message": "事件或结算响应与原请求不一致，请保留原标识查询",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECONCILIATION_DISABLED",
+      "code": "RPC_RECONCILIATION_DISABLED",
+      "httpStatus": 0,
+      "message": "对账管理能力未启用",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECONCILIATION_FORBIDDEN",
+      "code": "RPC_RECONCILIATION_FORBIDDEN",
+      "httpStatus": 0,
+      "message": "当前调用方不可执行此对账操作",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECONCILIATION_INVALID_ARGUMENT",
+      "code": "RPC_RECONCILIATION_INVALID_ARGUMENT",
+      "httpStatus": 0,
+      "message": "对账请求参数非法",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECONCILIATION_CONFLICT",
+      "code": "RPC_RECONCILIATION_CONFLICT",
+      "httpStatus": 0,
+      "message": "对账命令内容或状态冲突",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECONCILIATION_NOT_FOUND",
+      "code": "RPC_RECONCILIATION_NOT_FOUND",
+      "httpStatus": 0,
+      "message": "当前未观察到原对账结果",
+      "httpDefault": false
+    },
+    {
+      "name": "RPC_RECONCILIATION_RESULT_UNKNOWN",
+      "code": "RPC_RECONCILIATION_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "对账结果未知，请保留原ID查询或重试",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_RECONCILIATION_DISABLED",
+      "code": "JOB_RECONCILIATION_DISABLED",
+      "httpStatus": 0,
+      "message": "对账管理能力未启用，请核查owner配置",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_RECONCILIATION_FORBIDDEN",
+      "code": "JOB_RECONCILIATION_FORBIDDEN",
+      "httpStatus": 0,
+      "message": "对账身份校验失败，请核查受控offline身份",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_RECONCILIATION_CONFLICT",
+      "code": "JOB_RECONCILIATION_CONFLICT",
+      "httpStatus": 0,
+      "message": "对账命令冲突，请查询原ID并核查原始输入",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_RECONCILIATION_NOT_FOUND",
+      "code": "JOB_RECONCILIATION_NOT_FOUND",
+      "httpStatus": 0,
+      "message": "当前未观察到原结果，请保留原ID，不代表在途命令未提交",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_RECONCILIATION_RESULT_UNKNOWN",
+      "code": "JOB_RECONCILIATION_RESULT_UNKNOWN",
+      "httpStatus": 0,
+      "message": "对账结果未知，请保留原ID查询，不要新建替代命令",
+      "httpDefault": false
+    },
+    {
+      "name": "JOB_RECONCILIATION_REPLY_INVALID",
+      "code": "JOB_RECONCILIATION_REPLY_INVALID",
+      "httpStatus": 0,
+      "message": "对账响应校验失败，请保留原ID核查owner结果",
+      "httpDefault": false
+    },
+    {
+      "name": "RECONCILIATION_INVALID_ARGUMENT",
+      "code": "RECONCILIATION_INVALID_ARGUMENT",
+      "httpStatus": 400,
+      "message": "对账查询范围非法，请检查广告主和预算日",
+      "httpDefault": false
+    },
+    {
+      "name": "RECONCILIATION_AUTHZ_UNAVAILABLE",
+      "code": "RECONCILIATION_AUTHZ_UNAVAILABLE",
+      "httpStatus": 503,
+      "message": "资金报表查看权限暂时无法确认，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "RECONCILIATION_UNAVAILABLE",
+      "code": "RECONCILIATION_UNAVAILABLE",
+      "httpStatus": 503,
+      "message": "资金报表暂时不可用，请稍后重试",
+      "httpDefault": false
+    },
+    {
+      "name": "RECONCILIATION_RESPONSE_INVALID",
+      "code": "RECONCILIATION_RESPONSE_INVALID",
+      "httpStatus": 503,
+      "message": "资金报表响应校验失败，请重新查询",
+      "httpDefault": false
+    },
+    {
+      "name": "RECONCILIATION_CLIENT_INVALID",
+      "code": "RECONCILIATION_CLIENT_INVALID",
+      "httpStatus": 0,
+      "message": "资金报表数据格式异常，请重新查询",
+      "httpDefault": false
+    },
+    {
+      "name": "CATALOG_RESULT_UNKNOWN",
+      "code": "CATALOG_RESULT_UNKNOWN",
+      "message": "目录操作结果尚未确定，请使用原命令标识查询",
+      "httpStatus": 503,
+      "httpDefault": false
+    },
+    {
+      "name": "CATALOG_NOT_READY",
+      "code": "CATALOG_NOT_READY",
+      "message": "目录可靠写入尚未就绪",
+      "httpStatus": 503,
+      "httpDefault": false
+    },
+    {
+      "name": "CATALOG_CONFLICT",
+      "code": "CATALOG_CONFLICT",
+      "message": "目录命令内容或广告主占有冲突",
+      "httpStatus": 409,
+      "httpDefault": false
+    },
+    {
+      "name": "CATALOG_PAUSED",
+      "code": "CATALOG_PAUSED",
+      "message": "目录命令已暂停，请由目录负责人核验后续办",
+      "httpStatus": 503,
+      "httpDefault": false
+    },
+    {
+      "name": "CATALOG_INCONSISTENT",
+      "code": "CATALOG_INCONSISTENT",
+      "message": "目录原事实核验失败，请由目录负责人处理",
+      "httpStatus": 503,
+      "httpDefault": false
+    },
+    {
+      "name": "CATALOG_SNAPSHOT_LIMIT",
+      "code": "CATALOG_SNAPSHOT_LIMIT",
+      "message": "目录快照超出已配置的资源上限",
+      "httpStatus": 409,
+      "httpDefault": false
+    },
+    {
+      "name": "CATALOG_FANOUT_NOT_AVAILABLE",
+      "code": "CATALOG_FANOUT_NOT_AVAILABLE",
+      "message": "当前可靠目录尚未开放广告主状态变更",
+      "httpStatus": 409,
+      "httpDefault": false
+    }
+  ],
+  "families": [
+    {
+      "name": "DELIVERY",
+      "prefix": "DELIVERY",
+      "fallback": "DELIVERY_400"
+    },
+    {
+      "name": "RECEIPT",
+      "prefix": "RECEIPT",
+      "fallback": "RECEIPT_400"
+    },
+    {
+      "name": "CLICK_RECEIPT",
+      "prefix": "CLICK_RECEIPT",
+      "fallback": "CLICK_RECEIPT_400"
+    },
+    {
+      "name": "CONVERSION_RECEIPT",
+      "prefix": "CONVERSION_RECEIPT",
+      "fallback": "CONVERSION_RECEIPT_400"
+    },
+    {
+      "name": "NATURAL_DELIVERY",
+      "prefix": "NATURAL_DELIVERY",
+      "fallback": "NATURAL_DELIVERY_400"
+    },
+    {
+      "name": "NATURAL_RECEIPT",
+      "prefix": "NATURAL_RECEIPT",
+      "fallback": "NATURAL_RECEIPT_400"
+    },
+    {
+      "name": "FEED_DELIVERY",
+      "prefix": "FEED_DELIVERY",
+      "fallback": "FEED_DELIVERY_400"
+    },
+    {
+      "name": "CONVERSION",
+      "prefix": "CONVERSION",
+      "fallback": "CONVERSION_400"
+    }
+  ]
+}

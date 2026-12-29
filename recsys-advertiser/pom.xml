@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.recsys</groupId>
+        <artifactId>recsys</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>recsys-advertiser</artifactId>
+    <name>recsys-advertiser</name>
+    <description>广告主侧管理服务:广告主/广告/创意/竞价词的增删改查 + 报表。写库的同时同步在线服务存储
+        (Redis bidword 倒排 + ad_embedding),让新建/改动的广告对在线召回即时生效。docs/05 §2 recsys-advertiser。</description>
+
+    <dependencies>
+        <dependency><groupId>com.recsys</groupId><artifactId>recsys-persistence</artifactId></dependency>
+        <dependency><groupId>org.testcontainers</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>org.testcontainers</groupId><artifactId>postgresql</artifactId><scope>test</scope></dependency>
+        <dependency>
+            <groupId>com.recsys</groupId>
+            <artifactId>recsys-common</artifactId>
+        </dependency>
+        <!-- P0 安全:技术平台 starter(认证/校验/统一异常)。 -->
+        <dependency>
+            <groupId>com.recsys</groupId>
+            <artifactId>recsys-platform</artifactId>
+        </dependency>
+        <!-- 细粒度归属判权(统一权限平台 auth-platform):advertiser 作用域 ReBAC,补 P0 角色 RBAC
+             无 owner 校验的缺口。默认 recsys.authz.mode=disabled,零行为变化(引入即安全)。 -->
+        <dependency>
+            <groupId>com.lrj.authz</groupId>
+            <artifactId>auth-platform-sdk</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.recsys</groupId>
+            <artifactId>recsys-ad-common</artifactId>
+        </dependency>
+        <!-- #3 ad-serving 拆库:report 经 gRPC 调 ad-serving 取 ad_event 聚合(recsys.ad.report.source=grpc)。 -->
+        <dependency>
+            <groupId>com.recsys</groupId>
+            <artifactId>recsys-proto</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.devh</groupId>
+            <artifactId>grpc-client-spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
+        <!-- P0 微服务化:Nacos 服务发现(注册自身,供网关 lb:// 解析)。默认关。 -->
+        <!-- P4 配置中心:Nacos config,经 spring.config.import=optional:nacos:... 拉热更配置(传递引入 spring-cloud-context)。 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+        <!-- 真源读写:advertiser / ad / ad_creative / bidword / ad_embedding -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+        </dependency>
+        <!-- 分库分表:ShardingSphere-JDBC。datasource 走 jdbc:shardingsphere:classpath:sharding.yaml,
+             广告表(advertiser/ad/bidword/ad_creative)按 key 分到 ds_0/ds_1,Snowflake 生成主键。
+             其余表(item/*_embedding/ad_event…)走 !SINGLE 默认到 ds_0(含 pgvector,不进分片解析路径)。-->
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-jdbc</artifactId>
+            <version>5.5.0</version>
+            <exclusions>
+                <!-- 5.5.0 把测试工具 shardingsphere-test-util 误置为 compile 传递依赖,
+                     但该 artifact 未发布到中央仓 → 运行期不需要,排除之 -->
+                <exclusion>
+                    <groupId>org.apache.shardingsphere</groupId>
+                    <artifactId>shardingsphere-test-util</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- 同步竞价词倒排 bidword:inv:{keyword} + 查当日已耗预算 ad:budget:{adv}:{day} -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+        <!-- P1b 广告目录事件化:发布 ad-catalog-events(广告目录快照)。默认关(AD_CATALOG_PUBLISH=false),
+             KafkaTemplate 懒连接 —— 不开、无 Kafka 也能起。 -->
+        <dependency>
+            <groupId>org.springframework.kafka</groupId>
+            <artifactId>spring-kafka</artifactId>
+        </dependency>
+        <!-- A2:创意机审纯函数单测 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- CPA真实HTTP/RPC验收复用本服务类；仅供test classifier，不改变运行依赖。 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions><execution>
+                    <id>conversion-test-support</id><phase>process-classes</phase><goals><goal>jar</goal></goals>
+                    <configuration><classifier>test-support</classifier><outputDirectory>${project.build.directory}/test-support</outputDirectory></configuration>
+                </execution></executions>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
