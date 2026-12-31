@@ -45,7 +45,7 @@
         <!-- 微服务化:gRPC(服务间内部通信)+ protobuf(Published Language 契约,recsys-proto)。
              grpc 1.64.0 / protobuf 3.25.3 / net.devh grpc-spring-boot-starter 3.1.0.RELEASE 三者相互对齐,
              且对齐 Spring Boot 3.2.x。protoc/protoc-gen-grpc-java 按 os.detected.classifier 拉原生二进制。 -->
-        <grpc.version>1.64.0</grpc.version>
+        <grpc.version>1.86.0</grpc.version>
         <protobuf.version>3.25.3</protobuf.version>
         <grpc-spring.version>3.1.0.RELEASE</grpc-spring.version>
         <protobuf-plugin.version>0.6.1</protobuf-plugin.version>
